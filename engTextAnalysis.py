@@ -88,7 +88,7 @@ for tag, counts in count.most_common(50): # 상위 50위 빈도수만 추출
         word_count[tag] = counts
 
 # 단어의 길이가 2자 이상이고, 빈도수가 상위 50위 이상인 단어들의 딕셔너리 자료
-# print(word_count)
+print(word_count)
 
 # ai 단어를 제거
 del word_count["ai"]
@@ -106,6 +106,8 @@ plt.show()
 
 # 워드 클라우드 만들기
 stop_words2 = set(STOPWORDS) # 워드클라우드 라이브러리에서 제공하는 불용어
+
+
 wc = WordCloud(stopwords=stop_words2, width=1200, height=1200, background_color="ivory")
 cloud = wc.generate_from_frequencies(word_count) # 빈도수 기반의 워드클라우드 만들기
 
